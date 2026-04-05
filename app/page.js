@@ -1,66 +1,60 @@
-import Image from "next/image";
+import Link from "next/link";
 import styles from "./page.module.css";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
+    <main className={styles.mainContainer}> 
+      {/* PARTIE GAUCHE FIXE */}
+      <div className={styles.leftSidebar}>
+        <h1 className={styles.mainTitle}>Eloise Robert</h1>
+        <p className={styles.subtitle}>Développeuse Web & Mobile</p>
+      </div>
+      
+      {/* PARTIE DROITE QUI DÉFILE */}
+      <div className={styles.rightContent}>
+        <section className={styles.section}>
+          <h2>À propos de moi</h2>
           <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+            Je m'appelle Eloise Robert, j'ai 19 ans. 
+            Je suis en formation à la Fabrique Numérique depuis le mois d'octobre, 
+            dans le but d'obtenir mon titre professionnel de développeur web et web mobile.
+            Par la suite, après ma formation, j'aimerais devenir développeuse indépendante.
           </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        </section>
+
+        <section className={styles.section}>
+          <h2>Mes compétences</h2>
+          <div className={styles.skillsGrid}>
+            <span>HTML</span> <span>CSS</span> <span>JS</span> 
+            <span>React.js</span> <span>Node.js</span> <span>Next.js</span> <span>PHP</span>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <h2>Mes Soft-Skills</h2>
+          <ul className={styles.softSkillsList}>
+            <li>Curieuse</li>
+            <li>Ponctuelle</li>
+            <li>Passionnée</li>
+          </ul>
+        </section>
+
+        <section className={styles.section}>
+          <h2>Mes projets</h2>
+          <div className={styles.projectCard}>
+            <h3>FleurdePau</h3>
+            <Link href="https://fleurdepau.fr" target="_blank" rel="noopener noreferrer">
+              Visiter le site
+            </Link>
+          </div>
+          <div className={styles.projectCard}>
+            <h3>Caf'Thé</h3>
+            <Link href="https://cafthe.vercel.app" target="_blank" rel="noopener noreferrer">
+              Visiter le site
+            </Link>
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }
